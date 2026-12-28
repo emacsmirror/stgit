@@ -150,19 +150,17 @@ pub(crate) fn resolve_names<'a, 'repo>(
                     .as_ref()
                     .map(|loc| loc.resolve_name(stack))
                     .transpose()?
-                    .map_or_else(
-                        || Ok(None),
-                        |pn| Some(pn.constrain(stack, allow.into())).transpose(),
-                    )?;
+                    .map_or(Ok(None), |pn| {
+                        Some(pn.constrain(stack, allow.into())).transpose()
+                    })?;
 
                 let end = end
                     .as_ref()
                     .map(|loc| loc.resolve_name(stack))
                     .transpose()?
-                    .map_or_else(
-                        || Ok(None),
-                        |pn| Some(pn.constrain(stack, allow.into())).transpose(),
-                    )?;
+                    .map_or(Ok(None), |pn| {
+                        Some(pn.constrain(stack, allow.into())).transpose()
+                    })?;
 
                 let begin_pos = begin.map_or(0, |patchname| {
                     allowed_patches
@@ -241,19 +239,17 @@ pub(crate) fn resolve_names_contiguous<'a>(
                     .as_ref()
                     .map(|loc| loc.resolve_name(stack))
                     .transpose()?
-                    .map_or_else(
-                        || Ok(None),
-                        |pn| Some(pn.constrain(stack, allow.into())).transpose(),
-                    )?;
+                    .map_or(Ok(None), |pn| {
+                        Some(pn.constrain(stack, allow.into())).transpose()
+                    })?;
 
                 let end = end
                     .as_ref()
                     .map(|loc| loc.resolve_name(stack))
                     .transpose()?
-                    .map_or_else(
-                        || Ok(None),
-                        |pn| Some(pn.constrain(stack, allow.into())).transpose(),
-                    )?;
+                    .map_or(Ok(None), |pn| {
+                        Some(pn.constrain(stack, allow.into())).transpose()
+                    })?;
 
                 let begin_pos = begin.map_or(0, |patchname| {
                     allowed_patches
